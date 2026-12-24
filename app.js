@@ -196,6 +196,8 @@
     });
   });
 
+  $('#print-oath').addEventListener('click', function () { window.print(); });
+
   /* search: ignores Arabic/Persian letter variants, half-spaces and digit forms */
   function norm(s) {
     return s.toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[أإآ]/g, 'ا').replace(/[ۀة]/g, 'ه')
