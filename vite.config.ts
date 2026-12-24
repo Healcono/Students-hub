@@ -1,23 +1,16 @@
-import path from 'path';
-import { defineConfig, loadEnv } from 'vite';
+import { cpSync } from 'node:fs';
+import { defineConfig } from 'vite';
 
+// The app is plain HTML, CSS and JS. The build only copies the files as they are.
+const FILES = ['app.css', 'app.js', 'sw.js', 'manifest.webmanifest', 'icons', 'fonts'];
 
-export default defineConfig(({ mode }) => {
-    const env = loadEnv(mode, '.', '');
-    return {
-      server: {
-        port: 3000,
-        host: '0.0.0.0',
-      },
-      plugins: [],
-      define: {
-        'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-        'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
-      },
-      resolve: {
-        alias: {
-          '@': path.resolve(__dirname, '.'),
-        }
-      }
-    };
+export default defineConfig({
+  server: { port: 3000, host: '0.0.0.0' },
+  plugins: [{
+    name: 'copy-app-files',
+    apply: 'build',
+    closeBundle() {
+      for (const f of FILES) cpSync(f, `dist/${f}`, { recursive: true });
+    },
+  }],
 });
