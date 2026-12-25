@@ -1,5 +1,5 @@
 // Network first, so a new release shows at once; the saved copy is used offline.
-const CACHE = 'defayar-2';
+const CACHE = 'defayar-3';
 const FILES = ['./', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest', 'fonts/vazirmatn.woff2', 'icons/icon-192.png', 'icons/icon-512.png'];
 // Larger files; a failed download here must not stop the app from installing.
 const DOCS = ['files/proposal-slides-guide.pdf', 'files/body-language.jpg', 'files/oath-form-phd.jpg'];
